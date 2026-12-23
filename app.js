@@ -131,7 +131,7 @@
   function renderLatest() {
     var html = "<h2>Latest</h2>" +
       '<p class="meta">Snapshot from ' + esc(data.latestSnapshotDate) +
-      " — the Muse space updates daily; this page is updated manually.</p>";
+      " — updated daily.</p>";
     data.latest.forEach(function (item) {
       html += '<article class="card"><span class="badge">' + esc(item.category) + "</span>" +
         "<h3>" + esc(item.headline) + "</h3><p>" + esc(item.what) + "</p>" +
