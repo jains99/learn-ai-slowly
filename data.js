@@ -10,7 +10,7 @@ window.LEARNING_DATA = {
         { title: "It guesses patterns, it doesn't know", minutes: 4,
           explanation: "An LLM does not look up facts in a book of truth. It learned patterns from huge amounts of text and guesses what words are likely to come next. That is why it can sound sure and still be wrong.",
           analogy: "It is like a very good autocomplete, trained on a library, not like a person who checked the facts.",
-          tryIt: "Ask a chatbot a question you already know the answer to. Check every fact in its reply." },
+          tryIt: "Read this pretend chatbot reply: 'Penguins are birds. All birds can fly.' Which sentence is wrong? Say how you know. No chatbot needed." },
         { title: "Data is the teacher", minutes: 5,
           explanation: "Models learn from data: text, photos, sound, or numbers. If the data is missing, old, or unfair, the model's answers can be missing, old, or unfair too.",
           analogy: "A student can only learn from the books on the shelf. A small shelf gives a small education.",
