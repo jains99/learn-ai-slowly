@@ -20,6 +20,8 @@
 
   var lessonsDone = loadSet(LESSON_KEY);
   var wordsKnown = loadSet(WORD_KEY);
+  // Lesson being browsed on Today; null means "follow the next unfinished lesson".
+  var viewedIndex = null;
 
   // Flatten lessons with stable ids.
   var allLessons = [];
@@ -35,10 +37,12 @@
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
-  function lessonCard(entry) {
+  function lessonCard(entry, index) {
     var done = lessonsDone.has(entry.id);
+    var position = typeof index === "number"
+      ? "Lesson " + (index + 1) + " of " + allLessons.length + " · " : "";
     return '<article class="card' + (done ? " done" : "") + '">' +
-      '<p class="meta">' + esc(entry.stage) + " · " + entry.lesson.minutes + " min</p>" +
+      '<p class="meta">' + position + esc(entry.stage) + " · " + entry.lesson.minutes + " min</p>" +
       "<h3>" + esc(entry.lesson.title) + "</h3>" +
       "<p>" + esc(entry.lesson.explanation) + "</p>" +
       '<p class="analogy"><strong>Think of it like this</strong>' + esc(entry.lesson.analogy) + "</p>" +
@@ -54,11 +58,18 @@
     return data.words[dayNumber % data.words.length];
   }
 
-  function renderToday() {
-    var next = null;
+  function nextLessonIndex() {
     for (var i = 0; i < allLessons.length; i++) {
-      if (!lessonsDone.has(allLessons[i].id)) { next = allLessons[i]; break; }
+      if (!lessonsDone.has(allLessons[i].id)) return i;
     }
+    return -1;
+  }
+
+  function renderToday() {
+    var nextIndex = nextLessonIndex();
+    var index = viewedIndex === null
+      ? (nextIndex === -1 ? allLessons.length - 1 : nextIndex)
+      : Math.min(Math.max(viewedIndex, 0), allLessons.length - 1);
     var word = wordOfTheDay();
     var pct = Math.round((lessonsDone.size / allLessons.length) * 100);
     var html = "<h2>Today</h2>" +
@@ -66,12 +77,18 @@
       " lessons done · " + wordsKnown.size + " of " + data.words.length + " words known</p>" +
       '<div class="progress-bar"><div style="width:' + pct + '%"></div></div>' +
       "<p class=\"meta\">Small steps count. One lesson is enough for today.</p></div>";
-    if (next) {
-      html += "<h2>Your next lesson</h2>" + lessonCard(next);
-    } else {
+    if (nextIndex === -1) {
       html += '<div class="card"><h3>You finished the whole path 🎉</h3>' +
-        "<p>Revisit any lesson in The Path, or keep learning new words.</p></div>";
+        "<p>Revisit any lesson below or in The Path, or keep learning new words.</p></div>";
     }
+    html += '<div id="today-lesson"><h2>' +
+      (index === nextIndex ? "Your next lesson" : "Lesson " + (index + 1) + " of " + allLessons.length) +
+      "</h2>" + lessonCard(allLessons[index], index) +
+      '<nav class="lesson-nav" aria-label="Lesson navigation">' +
+      '<button type="button" class="nav-btn" data-nav="-1"' + (index === 0 ? " disabled" : "") +
+      ">← Previous</button>" +
+      '<button type="button" class="nav-btn nav-next" data-nav="1"' +
+      (index === allLessons.length - 1 ? " disabled" : "") + ">Next →</button></nav></div>";
     html += "<h2>Word of the day</h2>" +
       '<article class="card"><span class="badge">' + esc(word.category) + "</span>" +
       "<h3>" + esc(word.term) + "</h3><p>" + esc(word.meaning) + "</p>" +
@@ -81,11 +98,13 @@
 
   function renderPath() {
     var html = "<h2>The Path</h2><p class=\"meta\">6 stages, 24 short lessons. Go in order, at your own speed.</p>";
+    var offset = 0;
     data.stages.forEach(function (stage, s) {
       html += "<h2>" + esc(stage.name) + "</h2>";
       stage.lessons.forEach(function (lesson, l) {
-        html += lessonCard({ id: "s" + s + "-l" + l, stage: stage.name, lesson: lesson });
+        html += lessonCard({ id: "s" + s + "-l" + l, stage: stage.name, lesson: lesson }, offset + l);
       });
+      offset += stage.lessons.length;
     });
     document.getElementById("view-path").innerHTML = html;
   }
@@ -169,8 +188,12 @@
   document.addEventListener("change", function (event) {
     var el = event.target;
     if (el.matches("[data-lesson]")) {
+      var wasNext = nextLessonIndex() !== -1 &&
+        allLessons[nextLessonIndex()].id === el.getAttribute("data-lesson");
       if (el.checked) lessonsDone.add(el.getAttribute("data-lesson"));
       else lessonsDone.delete(el.getAttribute("data-lesson"));
+      // Finishing the next lesson moves Today on to the following one.
+      if (el.checked && wasNext) viewedIndex = null;
       saveSet(LESSON_KEY, lessonsDone);
       renderToday(); renderPath();
     } else if (el.matches("[data-word]")) {
@@ -179,6 +202,21 @@
       saveSet(WORD_KEY, wordsKnown);
       renderToday(); renderWords();
     }
+  });
+
+  // Previous / Next lesson buttons (browsing only; progress is untouched)
+  document.addEventListener("click", function (event) {
+    var btn = event.target.closest("[data-nav]");
+    if (!btn || btn.disabled) return;
+    var nextIndex = nextLessonIndex();
+    var current = viewedIndex === null
+      ? (nextIndex === -1 ? allLessons.length - 1 : nextIndex)
+      : viewedIndex;
+    viewedIndex = Math.min(Math.max(current + Number(btn.getAttribute("data-nav")), 0),
+      allLessons.length - 1);
+    renderToday();
+    var lesson = document.getElementById("today-lesson");
+    if (lesson) lesson.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   document.getElementById("word-search").addEventListener("input", renderWords);
