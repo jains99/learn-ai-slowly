@@ -81,7 +81,7 @@
       html += '<div class="card"><h3>You finished the whole path 🎉</h3>' +
         "<p>Revisit any lesson below or in The Path, or keep learning new words.</p></div>";
     }
-    html += '<div id="today-lesson"><h2>' +
+    html += '<div id="today-lesson"><h2 id="today-lesson-heading" tabindex="-1">' +
       (index === nextIndex ? "Your next lesson" : "Lesson " + (index + 1) + " of " + allLessons.length) +
       "</h2>" + lessonCard(allLessons[index], index) +
       '<nav class="lesson-nav" aria-label="Lesson navigation">' +
@@ -209,13 +209,24 @@
     }
   });
 
+  // After browsing, move focus to the lesson heading so keyboard and
+  // screen-reader users start at the top of the new lesson, and respect
+  // reduced-motion settings instead of always smooth-scrolling.
+  function focusLessonHeading() {
+    var heading = document.getElementById("today-lesson-heading");
+    if (!heading) return;
+    var reduceMotion = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }
+
   // Previous / Next lesson buttons (browsing only; progress is untouched)
   document.addEventListener("click", function (event) {
     if (event.target.closest("[data-back-next]")) {
       viewedIndex = null;
       renderToday();
-      var backLesson = document.getElementById("today-lesson");
-      if (backLesson) backLesson.scrollIntoView({ behavior: "smooth", block: "start" });
+      focusLessonHeading();
       return;
     }
     var btn = event.target.closest("[data-nav]");
@@ -227,8 +238,7 @@
     viewedIndex = Math.min(Math.max(current + Number(btn.getAttribute("data-nav")), 0),
       allLessons.length - 1);
     renderToday();
-    var lesson = document.getElementById("today-lesson");
-    if (lesson) lesson.scrollIntoView({ behavior: "smooth", block: "start" });
+    focusLessonHeading();
   });
 
   document.getElementById("word-search").addEventListener("input", renderWords);
