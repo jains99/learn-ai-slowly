@@ -147,6 +147,19 @@ main { padding-bottom: 28px; }
   .nav-btn.nav-next { color: #0b1526; }
 }
 .nav-btn:disabled { opacity: 0.4; cursor: default; }
+.back-next {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 10px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
 .words-controls { margin-top: 20px; }
 .search-label { display: block; font-weight: 700; margin-bottom: 7px; }
 #word-search {

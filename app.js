@@ -88,7 +88,12 @@
       '<button type="button" class="nav-btn" data-nav="-1"' + (index === 0 ? " disabled" : "") +
       ">← Previous</button>" +
       '<button type="button" class="nav-btn nav-next" data-nav="1"' +
-      (index === allLessons.length - 1 ? " disabled" : "") + ">Next →</button></nav></div>";
+      (index === allLessons.length - 1 ? " disabled" : "") + ">Next →</button></nav>" +
+      (nextIndex !== -1 && index !== nextIndex
+        ? '<button type="button" class="back-next" data-back-next="1">' +
+          "↩ Back to my next step (Lesson " + (nextIndex + 1) + ")</button>"
+        : "") +
+      "</div>";
     html += "<h2>Word of the day</h2>" +
       '<article class="card"><span class="badge">' + esc(word.category) + "</span>" +
       "<h3>" + esc(word.term) + "</h3><p>" + esc(word.meaning) + "</p>" +
@@ -206,6 +211,13 @@
 
   // Previous / Next lesson buttons (browsing only; progress is untouched)
   document.addEventListener("click", function (event) {
+    if (event.target.closest("[data-back-next]")) {
+      viewedIndex = null;
+      renderToday();
+      var backLesson = document.getElementById("today-lesson");
+      if (backLesson) backLesson.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     var btn = event.target.closest("[data-nav]");
     if (!btn || btn.disabled) return;
     var nextIndex = nextLessonIndex();
