@@ -140,8 +140,12 @@
         w.meaning.toLowerCase().indexOf(query) !== -1;
       return inCategory && inQuery;
     });
-    var html = '<p class="meta">' + shown.length + " of " + data.words.length +
-      " words · " + wordsKnown.size + " known</p>";
+    // Persistent live region: update its text in place so screen readers
+    // announce the new count when search or filter changes.
+    document.getElementById("words-count").textContent =
+      shown.length + " of " + data.words.length +
+      " words · " + wordsKnown.size + " known";
+    var html = "";
     if (!shown.length) {
       html += '<p class="empty">No words match. Try a shorter search.</p>';
     }
