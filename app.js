@@ -122,7 +122,8 @@
     });
     document.getElementById("word-filters").innerHTML = cats.map(function (c) {
       return '<button type="button" class="filter-btn' + (c === activeCategory ? " active" : "") +
-        '" data-category="' + esc(c) + '">' + esc(c) + "</button>";
+        '" data-category="' + esc(c) + '" aria-pressed="' +
+        (c === activeCategory ? "true" : "false") + '">' + esc(c) + "</button>";
     }).join("");
   }
 
@@ -179,7 +180,10 @@
   var tabs = document.querySelectorAll(".tab");
   function showView(name) {
     tabs.forEach(function (tab) {
-      tab.classList.toggle("active", tab.getAttribute("data-view") === name);
+      var isActive = tab.getAttribute("data-view") === name;
+      tab.classList.toggle("active", isActive);
+      if (isActive) tab.setAttribute("aria-current", "page");
+      else tab.removeAttribute("aria-current");
     });
     ["today", "path", "words", "latest"].forEach(function (view) {
       document.getElementById("view-" + view).hidden = view !== name;
