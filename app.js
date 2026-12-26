@@ -48,6 +48,7 @@
       '<p class="analogy"><strong>Think of it like this</strong>' + esc(entry.lesson.analogy) + "</p>" +
       '<p class="try"><strong>Try it</strong>' + esc(entry.lesson.tryIt) + "</p>" +
       '<label class="check-row"><input type="checkbox" data-lesson="' + entry.id + '"' +
+      ' aria-label="I finished this lesson: ' + esc(entry.lesson.title) + '"' +
       (done ? " checked" : "") + "> I finished this lesson</label>" +
       "</article>";
   }
@@ -148,6 +149,7 @@
         "<h3>" + esc(w.term) + "</h3><p>" + esc(w.meaning) + "</p>" +
         '<p class="meta">Example: ' + esc(w.example) + "</p>" +
         '<label class="check-row"><input type="checkbox" data-word="' + esc(w.term) + '"' +
+        ' aria-label="I know this word: ' + esc(w.term) + '"' +
         (known ? " checked" : "") + "> I know this word</label></article>";
     });
     document.getElementById("words-list").innerHTML = html;
