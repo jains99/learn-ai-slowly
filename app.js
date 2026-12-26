@@ -76,7 +76,10 @@
     var html = "<h2>Today</h2>" +
       '<div class="card"><p class="progress-line">' + lessonsDone.size + " of " + allLessons.length +
       " lessons done · " + wordsKnown.size + " of " + data.words.length + " words known</p>" +
-      '<div class="progress-bar"><div style="width:' + pct + '%"></div></div>' +
+      '<div class="progress-bar" role="progressbar" aria-label="Lessons done"' +
+      ' aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"' +
+      ' aria-valuetext="' + lessonsDone.size + " of " + allLessons.length + ' lessons done">' +
+      '<div style="width:' + pct + '%"></div></div>' +
       "<p class=\"meta\">Small steps count. One lesson is enough for today.</p></div>";
     if (nextIndex === -1) {
       html += '<div class="card"><h3>You finished the whole path 🎉</h3>' +
