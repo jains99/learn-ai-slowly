@@ -208,23 +208,48 @@
     tab.addEventListener("click", function () { showView(tab.getAttribute("data-view")); });
   });
 
+  // Re-rendering replaces the checkbox that was just toggled, which drops
+  // keyboard focus to the page body. Put focus back on the same checkbox
+  // in the visible view (the same lesson also exists in the hidden view).
+  function focusCheckbox(attr, value) {
+    var inputs = document.querySelectorAll("input[" + attr + "]");
+    for (var i = 0; i < inputs.length; i++) {
+      if (inputs[i].getAttribute(attr) === value && inputs[i].offsetParent !== null) {
+        inputs[i].focus({ preventScroll: true });
+        return true;
+      }
+    }
+    return false;
+  }
+
   // Progress checkboxes (event delegation, survives re-renders)
   document.addEventListener("change", function (event) {
     var el = event.target;
+    // Only keyboard toggles need focus restored; a mouse/touch tap should
+    // not suddenly gain a focus ring.
+    var restoreFocus = !!(el.matches && el.matches(":focus-visible"));
     if (el.matches("[data-lesson]")) {
+      var lessonId = el.getAttribute("data-lesson");
       var wasNext = nextLessonIndex() !== -1 &&
-        allLessons[nextLessonIndex()].id === el.getAttribute("data-lesson");
-      if (el.checked) lessonsDone.add(el.getAttribute("data-lesson"));
-      else lessonsDone.delete(el.getAttribute("data-lesson"));
+        allLessons[nextLessonIndex()].id === lessonId;
+      if (el.checked) lessonsDone.add(lessonId);
+      else lessonsDone.delete(lessonId);
       // Finishing the next lesson moves Today on to the following one.
       if (el.checked && wasNext) viewedIndex = null;
       saveSet(LESSON_KEY, lessonsDone);
       renderToday(); renderPath();
+      // If Today advanced, that checkbox is no longer visible there, so
+      // land on the new lesson heading instead (as Previous/Next does).
+      if (restoreFocus && !focusCheckbox("data-lesson", lessonId)) {
+        focusLessonHeading();
+      }
     } else if (el.matches("[data-word]")) {
-      if (el.checked) wordsKnown.add(el.getAttribute("data-word"));
-      else wordsKnown.delete(el.getAttribute("data-word"));
+      var term = el.getAttribute("data-word");
+      if (el.checked) wordsKnown.add(term);
+      else wordsKnown.delete(term);
       saveSet(WORD_KEY, wordsKnown);
       renderToday(); renderWords();
+      if (restoreFocus) focusCheckbox("data-word", term);
     }
   });
 
