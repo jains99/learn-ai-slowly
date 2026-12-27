@@ -172,7 +172,7 @@
         '<p class="why"><strong>Why it matters</strong>' + esc(item.why) + "</p>" +
         '<p class="word-note"><strong>One word: ' + esc(item.word) + "</strong>" + esc(item.wordMeaning) + "</p>" +
         '<p class="meta">Source: <a href="' + esc(item.sourceUrl) + '" target="_blank" rel="noopener">' +
-        esc(item.sourceName) + "</a></p></article>";
+        esc(item.sourceName) + ' <span class="visually-hidden">(opens in new tab)</span></a></p></article>';
     });
     document.getElementById("view-latest").innerHTML = html;
   }
