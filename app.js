@@ -89,10 +89,16 @@
       (index === nextIndex ? "Your next lesson" : "Lesson " + (index + 1) + " of " + allLessons.length) +
       "</h2>" + lessonCard(allLessons[index], index) +
       '<nav class="lesson-nav" aria-label="Lesson navigation">' +
-      '<button type="button" class="nav-btn" data-nav="-1"' + (index === 0 ? " disabled" : "") +
+      '<button type="button" class="nav-btn" data-nav="-1"' +
+      (index === 0 ? " disabled"
+        : ' aria-label="Previous lesson: Lesson ' + index + ": " +
+          esc(allLessons[index - 1].lesson.title) + '"') +
       ">← Previous</button>" +
       '<button type="button" class="nav-btn nav-next" data-nav="1"' +
-      (index === allLessons.length - 1 ? " disabled" : "") + ">Next →</button></nav>" +
+      (index === allLessons.length - 1 ? " disabled"
+        : ' aria-label="Next lesson: Lesson ' + (index + 2) + ": " +
+          esc(allLessons[index + 1].lesson.title) + '"') +
+      ">Next →</button></nav>" +
       (nextIndex !== -1 && index !== nextIndex
         ? '<button type="button" class="back-next" data-back-next="1">' +
           "↩ Back to my next step (Lesson " + (nextIndex + 1) + ")</button>"
