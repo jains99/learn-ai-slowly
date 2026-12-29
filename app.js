@@ -289,9 +289,22 @@
   document.getElementById("word-filters").addEventListener("click", function (event) {
     var btn = event.target.closest("[data-category]");
     if (!btn) return;
+    // Re-rendering the chips replaces the one just activated, which drops
+    // keyboard focus. Put focus back on the same chip, but only for
+    // keyboard use so a mouse/touch tap gains no focus ring.
+    var restoreFocus = !!(btn.matches && btn.matches(":focus-visible"));
     activeCategory = btn.getAttribute("data-category");
     renderWordFilters();
     renderWords();
+    if (restoreFocus) {
+      var chips = document.querySelectorAll("#word-filters [data-category]");
+      for (var i = 0; i < chips.length; i++) {
+        if (chips[i].getAttribute("data-category") === activeCategory) {
+          chips[i].focus({ preventScroll: true });
+          break;
+        }
+      }
+    }
   });
 
   renderAll();
