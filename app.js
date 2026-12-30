@@ -104,10 +104,15 @@
           "↩ Back to my next step (Lesson " + (nextIndex + 1) + ")</button>"
         : "") +
       "</div>";
+    var wordKnown = wordsKnown.has(word.term);
     html += "<h2>Word of the day</h2>" +
-      '<article class="card"><span class="badge">' + esc(word.category) + "</span>" +
+      '<article class="card' + (wordKnown ? " done" : "") + '"><span class="badge">' +
+      esc(word.category) + "</span>" +
       "<h3>" + esc(word.term) + "</h3><p>" + esc(word.meaning) + "</p>" +
-      '<p class="meta">Example: ' + esc(word.example) + "</p></article>";
+      '<p class="meta">Example: ' + esc(word.example) + "</p>" +
+      '<label class="check-row"><input type="checkbox" data-word="' + esc(word.term) + '"' +
+      ' aria-label="I know this word: ' + esc(word.term) + '"' +
+      (wordKnown ? " checked" : "") + "> I know this word</label></article>";
     document.getElementById("view-today").innerHTML = html;
   }
 
