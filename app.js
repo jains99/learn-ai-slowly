@@ -158,7 +158,9 @@
       " words · " + wordsKnown.size + " known";
     var html = "";
     if (!shown.length) {
-      html += '<p class="empty">No words match. Try a shorter search.</p>';
+      html += '<p class="empty">No words match. Try a shorter search.</p>' +
+        '<button type="button" class="clear-words" data-clear-words="1">' +
+        "Show all words</button>";
     }
     shown.forEach(function (w) {
       var known = wordsKnown.has(w.term);
@@ -272,6 +274,21 @@
 
   // Previous / Next lesson buttons (browsing only; progress is untouched)
   document.addEventListener("click", function (event) {
+    var clearBtn = event.target.closest("[data-clear-words]");
+    if (clearBtn) {
+      // Keyboard users land back in the search box; a touch tap should
+      // not suddenly open the on-screen keyboard.
+      var refocusSearch = !!(clearBtn.matches &&
+        clearBtn.matches(":focus-visible"));
+      document.getElementById("word-search").value = "";
+      activeCategory = "All";
+      renderWordFilters();
+      renderWords();
+      if (refocusSearch) {
+        document.getElementById("word-search").focus({ preventScroll: true });
+      }
+      return;
+    }
     if (event.target.closest("[data-back-next]")) {
       viewedIndex = null;
       renderToday();
