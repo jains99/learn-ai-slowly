@@ -116,6 +116,13 @@
     document.getElementById("view-today").innerHTML = html;
   }
 
+  // Long lists (24 lessons, 36 words) end far from the tabs/search at the
+  // top, especially on a phone. One clear way back.
+  function backToTopButton() {
+    return '<button type="button" class="back-to-top" data-back-top="1">' +
+      "↑ Back to top</button>";
+  }
+
   function renderPath() {
     var html = "<h2>The Path</h2><p class=\"meta\">6 stages, 24 short lessons. Go in order, at your own speed.</p>";
     var offset = 0;
@@ -126,6 +133,7 @@
       });
       offset += stage.lessons.length;
     });
+    html += backToTopButton();
     document.getElementById("view-path").innerHTML = html;
   }
 
@@ -172,6 +180,7 @@
         ' aria-label="I know this word: ' + esc(w.term) + '"' +
         (known ? " checked" : "") + "> I know this word</label></article>";
     });
+    if (shown.length) html += backToTopButton();
     document.getElementById("words-list").innerHTML = html;
   }
 
@@ -274,6 +283,19 @@
 
   // Previous / Next lesson buttons (browsing only; progress is untouched)
   document.addEventListener("click", function (event) {
+    var topBtn = event.target.closest("[data-back-top]");
+    if (topBtn) {
+      var reduceMotion = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      // Keyboard users land on the active tab at the top; a touch tap
+      // just scrolls, with no focus ring appearing.
+      if (topBtn.matches && topBtn.matches(":focus-visible")) {
+        var activeTab = document.querySelector(".tab.active");
+        if (activeTab) activeTab.focus({ preventScroll: true });
+      }
+      return;
+    }
     var clearBtn = event.target.closest("[data-clear-words]");
     if (clearBtn) {
       // Keyboard users land back in the search box; a touch tap should

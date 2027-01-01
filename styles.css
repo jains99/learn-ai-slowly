@@ -166,7 +166,7 @@ main { padding-bottom: 28px; }
   .nav-btn.nav-next { color: #0b1526; }
 }
 .nav-btn:disabled { opacity: 0.4; cursor: default; }
-.back-next, .clear-words {
+.back-next, .clear-words, .back-to-top {
   width: 100%;
   min-height: 48px;
   margin-top: 10px;
