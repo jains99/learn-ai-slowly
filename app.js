@@ -116,7 +116,7 @@
     document.getElementById("view-today").innerHTML = html;
   }
 
-  // Long lists (24 lessons, 36 words) end far from the tabs/search at the
+  // Long lists (24 lessons, 38 words) end far from the tabs/search at the
   // top, especially on a phone. One clear way back.
   function backToTopButton() {
     return '<button type="button" class="back-to-top" data-back-top="1">' +

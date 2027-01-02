@@ -4,7 +4,7 @@ window.LEARNING_DATA = {
       name: "1. What AI is",
       lessons: [
         { title: "AI, ML and LLM — three words, one family", minutes: 4,
-          explanation: "AI is the big idea: computers doing tasks that seem to need human thinking. ML (machine learning) is one way to build AI, by learning from examples. An LLM is a type of ML model that works with language.",
+          explanation: "AI is the big idea: computers doing tasks that seem to need human thinking. ML (machine learning) is one way to build AI, by learning from examples. An LLM is a type of ML model trained on language, so it reads and writes text.",
           analogy: "Think of a family tree. AI is the whole family, ML is one branch, and LLMs are one group on that branch.",
           tryIt: "Name one app you used today. Is it AI, ML, an LLM, or none of these? Say why in one line." },
         { title: "It guesses patterns, it doesn't know", minutes: 4,
@@ -163,7 +163,9 @@ window.LEARNING_DATA = {
     { term: "open-weight", category: "Basics", meaning: "The model's learned settings are shared, so others can download and run it.", example: "An open-weight model can run on your own computer." },
     { term: "distillation", category: "Building", meaning: "Training a smaller model to copy a bigger model's behaviour.", example: "Distillation made a fast model for phones." },
     { term: "multimodal", category: "LLMs", meaning: "Able to work with more than text, such as images, audio, or video.", example: "A multimodal model can describe a photo." },
-    { term: "reasoning model", category: "LLMs", meaning: "A model that spends extra steps thinking through hard problems before answering.", example: "A reasoning model is slower but better at maths." }
+    { term: "reasoning model", category: "LLMs", meaning: "A model that spends extra steps thinking through hard problems before answering.", example: "A reasoning model is slower but better at maths." },
+    { term: "context engineering", category: "Building", meaning: "Choosing what information to put in front of the model — instructions, examples, files and history — so it can answer well.", example: "Context engineering added the right manual pages before asking the question." },
+    { term: "AI harness", category: "Agents", meaning: "The software around a model that gives it tools, memory, rules and checks, so it can work step by step.", example: "The AI harness let the coding agent read files, run tests and ask before pushing." }
   ],
   latestSnapshotDate: "2 January 2027",
   latest: [

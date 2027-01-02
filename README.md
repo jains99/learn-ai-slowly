@@ -4,7 +4,7 @@ Learn AI, LLMs, agents and evals — slowly, in simple words. One small lesson a
 
 - **Today** — your next lesson and a word of the day
 - **The Path** — 6 stages, 24 short lessons (4–5 minutes each), each with an analogy and a small "try it" exercise
-- **Words** — a 36-word glossary in plain English, with search and categories
+- **Words** — a 38-word glossary in plain English, with search and categories
 - **Latest** — recent AI news explained simply, with sources
 
 Progress (lessons done, words known) is saved in your own browser with `localStorage`. There is no account, no tracking, and no build step — just HTML, CSS and JavaScript.
